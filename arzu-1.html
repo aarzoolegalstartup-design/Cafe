@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Cafe | Eat Drink Dream</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#160b06;
+  --brown:#32180c;
+  --brown2:#512b17;
+  --gold:#e8a64f;
+  --cream:#fff0d9;
+  --muted:#cbb39a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  color:var(--cream);
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+header{
+  position:fixed;top:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 6%;background:#160b06d9;
+  backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12;
+}
+.logo{font-family:"Playfair Display";font-size:28px;font-weight:bold;color:var(--gold)}
+.logo span{color:white}
+nav{display:flex;gap:30px}
+nav a{font-size:13px;transition:.3s}
+nav a:hover{color:var(--gold)}
+.order-btn,.primary-btn{
+  border:0;background:linear-gradient(135deg,#ffcf81,#d88b31);
+  color:#291407;padding:13px 25px;border-radius:40px;
+  font-weight:700;transition:.3s;
+}
+.order-btn:hover,.primary-btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #e8a64f50}
+.menu-toggle{display:none;background:none;color:white;border:0;font-size:27px}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:130px 8% 90px;position:relative;overflow:hidden;
+  background:
+  linear-gradient(90deg,#160b06 5%,#160b06d9 45%,#160b0650),
+  url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800") center/cover;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 75% 50%,transparent,#160b0670);
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px}
+.hero h1{
+ font-family:"Playfair Display";font-size:clamp(60px,9vw,115px);
+ line-height:1.05;margin:22px 0;color:#ffca82;
+ text-shadow:0 5px 25px #e8a64f50;
+}
+.hero h1 span{color:white;font-style:italic}
+.hero h2{font-family:"Playfair Display";font-size:clamp(24px,4vw,42px);font-weight:400}
+.hero p{color:#ddc9b4;max-width:470px;margin:22px 0 30px;line-height:1.9}
+.hero-image{
+ position:absolute;right:7%;top:23%;width:40%;max-width:490px;
+ animation:float 5s ease-in-out infinite;
+ filter:drop-shadow(0 30px 40px #000);
+ z-index:1;
+}
+.hero-image img{width:100%;border-radius:50%;mix-blend-mode:screen}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+.coffee-bean{
+ position:absolute;width:18px;height:11px;background:#a65a26;
+ border-radius:50%;animation:fall 8s linear infinite;
+ opacity:.7;z-index:2;
+}
+@keyframes fall{0%{transform:translateY(-100px) rotate(0)}100%{transform:translateY(100vh) rotate(720deg)}}
+
+/* COMMON */
+section{padding:100px 8%}
+.section-title{text-align:center;margin-bottom:55px}
+.section-title small{color:var(--gold);letter-spacing:4px}
+.section-title h2{
+ font:700 clamp(34px,5vw,52px) "Playfair Display";margin-top:12px;
+}
+.section-title h2 span{color:var(--gold)}
+.gold-line{width:65px;height:3px;background:var(--gold);margin:18px auto}
+
+/* FEATURES */
+.features{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ margin:-40px 8% 0;position:relative;z-index:5;
+ background:#32180cf2;border:1px solid #c88b48;
+ border-radius:60px;padding:25px;
+}
+.feature{text-align:center;border-right:1px solid #76502f}
+.feature:last-child{border:0}
+.feature .symbol{font-size:30px;color:var(--gold)}
+.feature h3{font-size:14px;margin-top:8px}
+.feature p{font-size:11px;color:var(--muted)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-img{position:relative;perspective:1000px}
+.about-img img{
+ width:100%;height:460px;object-fit:cover;border-radius:20px;
+ border:1px solid #b87a3e;
+ transform:rotateY(5deg);transition:.5s;
+}
+.about-img:hover img{transform:rotateY(0) scale(1.02)}
+.about-text small{color:var(--gold);letter-spacing:4px}
+.about-text h2{font:700 48px "Playfair Display";margin:20px 0}
+.about-text h2 span{color:var(--gold)}
+.about-text p{color:var(--muted);line-height:2;margin-bottom:25px}
+
+/* MENU */
+.menu-section{background:linear-gradient(180deg,#211008,#160b06)}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.filter{
+ background:transparent;border:1px solid #82542f;color:white;
+ padding:10px 23px;border-radius:30px;transition:.3s;
+}
+.filter.active,.filter:hover{background:var(--gold);color:#211008}
+.menu-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:25px;
+}
+.food-card{
+ background:linear-gradient(145deg,#422514,#211008);
+ border:1px solid #694325;border-radius:18px;overflow:hidden;
+ transition:.4s;transform-style:preserve-3d;
+}
+.food-card:hover{transform:translateY(-12px) rotateX(3deg);box-shadow:0 20px 40px #0009}
+.food-card img{width:100%;height:210px;object-fit:cover;transition:.5s}
+.food-card:hover img{transform:scale(1.07)}
+.food-info{padding:20px}
+.food-info h3{font-family:"Playfair Display";font-size:21px}
+.food-info p{font-size:12px;color:var(--muted);margin:10px 0}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.price{color:var(--gold);font-size:20px;font-weight:bold}
+.add-btn{
+ background:var(--gold);color:#210e05;border:0;
+ width:38px;height:38px;border-radius:50%;font-size:22px;
+}
+.add-btn:hover{transform:scale(1.15)}
+
+/* OFFER */
+.offer{
+ text-align:center;padding:80px 20px;
+ background:linear-gradient(#261207c9,#261207d9),
+ url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400") center/cover;
+}
+.offer h2{font:700 48px "Playfair Display";color:var(--gold)}
+.offer p{margin:18px;color:var(--muted)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.gallery-grid img{
+ width:100%;height:230px;object-fit:cover;border-radius:14px;
+ transition:.4s;cursor:pointer;
+}
+.gallery-grid img:hover{transform:scale(1.04);filter:brightness(1.15)}
+
+/* CONTACT */
+.contact{background:#211008}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-info p{color:var(--muted);margin:22px 0;line-height:2}
+.contact-form input,.contact-form textarea{
+ width:100%;padding:16px;margin-bottom:15px;
+ background:#160b06;border:1px solid #68442b;
+ border-radius:8px;color:white;font-family:inherit;
+}
+.contact-form textarea{height:120px;resize:vertical}
+
+/* CART */
+.cart-float{
+ position:fixed;right:22px;bottom:22px;z-index:90;
+ background:var(--gold);color:#210e05;border:0;
+ padding:15px 22px;border-radius:40px;font-weight:bold;
+ box-shadow:0 5px 25px #0008;
+}
+footer{text-align:center;padding:35px;background:#100703;color:var(--muted);font-size:13px}
+footer span{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(35px);transition:all .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .hero-image{right:-5%;width:48%;opacity:.65}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:repeat(2,1fr);gap:20px}
+ .feature:nth-child(2){border:0}
+ .about{gap:30px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ header{padding:15px 5%}
+ .logo{font-size:23px}
+ nav{
+  display:none;position:absolute;top:70px;left:0;width:100%;
+  background:#211008;flex-direction:column;padding:25px;
+ }
+ nav.open{display:flex}
+ .menu-toggle{display:block}
+ header .order-btn{display:none}
+ .hero{min-height:850px;padding:140px 7% 60px;align-items:flex-start}
+ .hero-image{top:53%;right:5%;width:75%;opacity:.65}
+ .hero-content{max-width:100%}
+ section{padding:75px 6%}
+ .features{margin:-30px 5% 0;padding:20px 10px;border-radius:20px}
+ .feature{border:0}
+ .about,.contact-grid{grid-template-columns:1fr}
+ .about-img img{height:320px}
+ .about-text h2{font-size:38px}
+ .menu-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .food-card img{height:135px}
+ .food-info{padding:12px}
+ .food-info h3{font-size:16px}
+ .food-info p{font-size:10px}
+ .price{font-size:16px}
+ .add-btn{width:32px;height:32px}
+ .gallery-grid img{height:150px}
+ .offer h2{font-size:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#home" class="logo">☕ Dream <span>Cafe</span></a>
+ <nav id="nav">
+  <a href="#home">Home</a>
+  <a href="#about">About Us</a>
+  <a href="#menu">Menu</a>
+  <a href="#offers">Offers</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <button class="order-btn" onclick="document.querySelector('#menu').scrollIntoView()">Order Now →</button>
+ <button class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</header>
+
+<div id="home" class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">WELCOME TO DREAM CAFE</div>
+  <h1>Dream <span>Cafe</span></h1>
+  <h2>Good Food. Great Mood.</h2>
+  <p>Sip the happiness, bite the delight. Enjoy freshly brewed coffee, delicious food and unforgettable moments.</p>
+  <button class="primary-btn" onclick="document.querySelector('#menu').scrollIntoView()">Explore Menu →</button>
+ </div>
+ <div class="hero-image">
+ </div>
+</div>
+
+<div class="features">
+ <div class="feature"><div class="symbol">☕</div><h3>Premium Coffee</h3><p>Freshly Brewed</p></div>
+ <div class="feature"><div class="symbol">🍕</div><h3>Delicious Food</h3><p>Always Fresh</p></div>
+ <div class="feature"><div class="symbol">🍰</div><h3>Sweet Desserts</h3><p>Made With Love</p></div>
+ <div class="feature"><div class="symbol">♡</div><h3>Cozy Ambience</h3><p>Feel At Home</p></div>
+</div>
+
+<section id="about" class="about reveal">
+ <div class="about-img">
+  <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="Cafe interior">
+ </div>
+ <div class="about-text">
+  <small>OUR STORY</small>
+  <h2>A Place Where <span>Dreams</span> Brew...</h2>
+  <p>Welcome to Dream Cafe! We believe every cup of coffee has a story and every meal creates a memory. Enjoy our handcrafted coffee, delicious bites and cozy atmosphere.</p>
+  <p>Whether you're meeting friends, working or simply relaxing, Dream Cafe is your happy place.</p>
+  <button class="primary-btn" onclick="document.querySelector('#menu').scrollIntoView()">Discover More →</button>
+ </div>
+</section>
+
+<section id="menu" class="menu-section">
+ <div class="section-title reveal">
+  <small>FRESH & DELICIOUS</small>
+  <h2>Our Special <span>Menu</span></h2>
+  <div class="gold-line"></div>
+  <p style="color:#cbb39a">Made with love, served with happiness.</p>
+ </div>
+
+ <div class="filters">
+  <button class="filter active" onclick="filterMenu('All',this)">All</button>
+  <button class="filter" onclick="filterMenu('Coffee',this)">Coffee</button>
+  <button class="filter" onclick="filterMenu('Food',this)">Food</button>
+  <button class="filter" onclick="filterMenu('Dessert',this)">Desserts</button>
+ </div>
+
+ <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="offers" class="offer reveal">
+ <small style="letter-spacing:4px;color:#fff">SPECIAL MOMENTS, SPECIAL DEALS</small>
+ <h2>Dream Combo!</h2>
+ <p>Enjoy your favourite coffee with a delicious treat.</p>
+ <button class="primary-btn" onclick="document.querySelector('#menu').scrollIntoView()">Order Your Favourite →</button>
+</section>
+
+<section id="gallery">
+ <div class="section-title reveal">
+  <small>OUR LITTLE WORLD</small>
+  <h2>Dream Cafe <span>Gallery</span></h2>
+  <div class="gold-line"></div>
+ </div>
+ <div class="gallery-grid">
+  <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600" alt="Cafe">
+  <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Coffee">
+  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600" alt="Cafe interior">
+  <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Dessert">
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="section-title">
+  <small>WE WOULD LOVE TO HEAR FROM YOU</small>
+  <h2>Visit <span>Dream Cafe</span></h2>
+  <div class="gold-line"></div>
+ </div>
+ <div class="contact-grid">
+  <div class="contact-info">
+   <h2 style="font:32px 'Playfair Display';color:#e8a64f">Let's Connect!</h2>
+   <p>📍 Your Cafe Address, Delhi, India</p>
+   <p>📞 +91 XXXXX XXXXX</p>
+   <p>✉️ hello@dreamcafe.com</p>
+   <p>🕒 Monday – Sunday: 10 AM – 11 PM</p>
+  </div>
+  <form class="contact-form" onsubmit="sendMessage(event)">
+   <input id="customerName" placeholder="Your Name" required>
+   <input id="customerEmail" type="email" placeholder="Your Email" required>
+   <textarea id="customerMessage" placeholder="Your Message" required></textarea>
+   <button class="primary-btn">Send Message →</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">☕ Dream Cafe</div>
+ <p style="margin:15px">Eat • Drink • Dream</p>
+ <p>© 2026 Dream Cafe. All Rights Reserved.</p>
+</footer>
+
+<button class="cart-float" onclick="checkout()">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<script>
+// MENU ITEMS
+const products = [
+ {name:"Cappuccino",category:"Coffee",price:149,img:"https://images.unsplash.com/photo-1534778101976-62847782c213?w=600",desc:"Rich espresso with creamy milk foam."},
+ {name:"Cold Coffee",category:"Coffee",price:129,img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",desc:"Chilled coffee with a creamy finish."},
+ {name:"Latte",category:"Coffee",price:159,img:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600",desc:"Smooth espresso and steamed milk."},
+ {name:"Classic Burger",category:"Food",price:199,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"Juicy burger with fresh vegetables."},
+ {name:"Margherita Pizza",category:"Food",price:299,img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600",desc:"Classic cheese pizza with herbs."},
+ {name:"French Fries",category:"Food",price:99,img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",desc:"Golden crispy salted fries."},
+ {name:"Chocolate Cake",category:"Dessert",price:149,img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",desc:"Rich chocolate layered cake."},
+ {name:"Donuts",category:"Dessert",price:99,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"Soft and delicious sweet donuts."}
+];
+
+let cart = [];
+
+function displayMenu(category="All"){
+ const grid=document.getElementById("menuGrid");
+ const items=category==="All"?products:products.filter(p=>p.category===category);
+ grid.innerHTML=items.map(p=>`
+  <div class="food-card">
+   <img src="${p.img}" alt="${p.name}" loading="lazy">
+   <div class="food-info">
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="food-bottom">
+     <span class="price">₹${p.price}</span>
+     <button class="add-btn" onclick="addToCart('${p.name}')">+</button>
+    </div>
+   </div>
+  </div>`).join("");
+}
+
+function filterMenu(category,button){
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ displayMenu(category);
+}
+
+function addToCart(name){
+ const item=products.find(p=>p.name===name);
+ cart.push(item);
+ document.getElementById("cartCount").textContent=cart.length;
+ alert(name+" added to your cart!");
+}
+
+function checkout(){
+ if(cart.length===0){alert("Your cart is empty! Please add some items.");return;}
+ let summary={};
+ cart.forEach(item=>summary[item.name]=(summary[item.name]||0)+1);
+ let message="Hello Dream Cafe! I want to order:\n";
+ let total=0;
+ Object.keys(summary).forEach(name=>{
+  let item=products.find(p=>p.name===name);
+  message+=name+" x "+summary[name]+" = Rs."+item.price*summary[name]+"\n";
+  total+=item.price*summary[name];
+ });
+ message+="Total: Rs."+total;
+ const number="91XXXXXXXXXX";
+ if(number.includes("X")){
+  alert(message+"\n\nPlease configure the cafe WhatsApp number in the code first.");
+  return;
+ }
+ window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function sendMessage(e){
+ e.preventDefault();
+ const name=document.getElementById("customerName").value;
+ const email=document.getElementById("customerEmail").value;
+ const msg=document.getElementById("customerMessage").value;
+ alert("Thank you "+name+"! Your message form is ready. Connect an email service to receive messages.");
+}
+
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("show");
+ });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// CLOSE MOBILE MENU
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
+
+displayMenu();
+</script>
+</body>
+</html>
